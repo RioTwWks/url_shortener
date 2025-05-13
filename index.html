@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Сократите свою ссылку</h1>
+
+  <!-- Display flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flash-messages">
+        {% for category, message in messages %}
+          <li class="{{ category }} text-red-500 mb-4">
+            {{ message }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form action="/" method="POST" class="w-full max-w-sm mx-auto">
+    <div
+      class="flex items-center border-2 border-blue-500 rounded overflow-hidden"
+    >
+      <input
+        type="text"
+        name="original_url"
+        placeholder="Введите URL"
+        class="appearance-none bg-transparent border-none w-full text-gray-700 py-2 px-4 leading-tight focus:outline-none"
+      />
+      <button
+        type="submit"
+        class="bg-blue-500 hover:bg-blue-700 text-white py-2 px-4 rounded-r focus:outline-none"
+      >
+        Сократить
+      </button>
+    </div>
+  </form>
+  {% if short_url %}
+  <div class="mt-4">
+    <p class="text-lg text-gray-700">
+      Сокращенная ссылка:
+      <a href="{{ request.host_url }}{{ short_url }}" class="text-blue-500"
+        >{{ request.host_url }}{{ short_url }}</a
+      >
+    </p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
